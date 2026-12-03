@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bangkok Buildable Envelope — Zone พ.3</title>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="panel">
+  <header>
+    <h1>Bangkok Buildable Envelope</h1>
+    <p class="sub">Zone <b>พ.3</b> · city commercial (red) · Bangkok Comprehensive Plan B.E. 2556</p>
+  </header>
+
+  <section>
+    <h2>1 · Plot</h2>
+    <div class="row">
+      <button id="btnDraw">Draw plot</button>
+      <button id="btnFinish">Finish</button>
+      <button id="btnDemo">Demo plot</button>
+      <button id="btnClear">Clear</button>
+    </div>
+    <p id="drawHint" class="hint"></p>
+    <p class="hint">Drag vertices to reshape — everything recomputes live. Any shape works, not just rectangles.</p>
+  </section>
+
+  <section>
+    <h2>2 · Road</h2>
+    <div class="row">
+      <button id="btnFrontage">Set road edges</button>
+      <button id="btnEstimate">Estimate width from OSM</button>
+    </div>
+    <div class="row">
+      <label>Road width (เขตทาง) <input id="roadWidth" type="number" value="16" min="1" max="80" step="0.5"> m</label>
+    </div>
+    <div class="row presets">
+      Presets:
+      <button class="preset" data-w="6">6</button>
+      <button class="preset" data-w="9">9</button>
+      <button class="preset" data-w="12">12</button>
+      <button class="preset" data-w="16">16</button>
+      <button class="preset" data-w="20">20</button>
+      <button class="preset" data-w="30">30</button>
+    </div>
+    <div class="row">
+      <button id="btnTransit">Check transit proximity</button>
+      <label class="check"><input id="transitOverride" type="checkbox"> within 500 m of a mass-transit station</label>
+    </div>
+  </section>
+
+  <section>
+    <h2>3 · Building</h2>
+    <div class="row">
+      <select id="btype">
+        <option value="condo">Condo / apartment</option>
+        <option value="office">Office</option>
+        <option value="retail">Retail</option>
+        <option value="hotel">Hotel</option>
+      </select>
+      <label class="check"><input id="bonus" type="checkbox"> FAR bonus +20% (cl. 51–57)</label>
+    </div>
+  </section>
+
+  <section id="resultsSection">
+    <h2>4 · What fits</h2>
+    <div id="results"></div>
+  </section>
+
+  <section>
+    <details>
+      <summary>Rules applied (one zone, done properly)</summary>
+      <ul class="rules">
+        <li><b>FAR ≤ 7 : 1</b> and <b>OSR ≥ 4.5%</b> of floor area, ≥ 50% of open space planted — <cite>Plan cl. 20</cite></li>
+        <li>Size gates: condo / office &gt; 5,000 m² needs a ≥ 16 m road or transit ≤ 500 m; &gt; 10,000 m² needs ≥ 30 m; retail &gt; 5,000 m² needs ≥ 12 m; hotel &gt; 80 rooms needs ≥ 16 m — <cite>Plan cl. 20 (8)–(11)</cite></li>
+        <li>Frontage must match the access road width, with continuity and distance limits — <cite>Plan cl. 36</cite></li>
+        <li>Road setback: &lt; 6 m road → 3 m from centreline; &lt; 10 m → 6 m from centreline; 10–20 m → width ÷ 10; &gt; 20 m → 2 m — <cite>BMA Ordinance cl. 50</cite></li>
+        <li>Height at any point ≤ 2 × distance to the far edge of the nearest road — <cite>BMA Ordinance cl. 49</cite></li>
+        <li>Open space ≥ 30% of plot (residential) / 10% (commercial), and of the largest floor — <cite>Ordinance cl. 52, MR 55 cl. 33</cite></li>
+        <li>Height ≥ 23 m → tall-building engineering rules; plate &gt; 2,000 m² → large-building rules — <cite>flagged, not modelled</cite></li>
+      </ul>
+      <p class="hint"><b>How to read the map:</b> the amber terraces are the tallest mass the law allows at every point; the solid coloured mass is the selected concept. Grey buildings are real OpenStreetMap fabric for context.</p>
+    <p class="hint">Screening tool for early feasibility, not legal advice. Rules read from the original Thai texts; sources in the repo. Road width is the legal right-of-way (เขตทาง), not the paved width — verify against the title deed. Airport height surfaces and EIA thresholds are not modelled.</p>
+    </details>
+  </section>
+</aside>
+
+<main id="map"></main>
+<div id="legend">
+  <div><i style="background:#2563eb"></i>Plot boundary</div>
+  <div><i style="background:#ea580c"></i>Road frontage</div>
+  <div><i style="background:#f59e0b"></i>Legal max envelope</div>
+  <div><i id="legendDesign" style="background:#0ea5e9"></i>Concept massing</div>
+</div>
+<div id="toast"></div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@7.1.0/turf.min.js"></script>
+<script src="rules.js"></script>
+<script src="envelope.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

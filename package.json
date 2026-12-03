@@ -1,0 +1,12 @@
+{
+  "name": "bangkok-buildable-envelope",
+  "version": "1.0.0",
+  "description": "Interactive Bangkok zoning feasibility tool for zone พ.3: draw a plot, see the legal buildable envelope in 3D and three concept designs with clause-cited checklists.",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@turf/turf": "^7.1.0"
+  }
+}

@@ -1,0 +1,85 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: -apple-system, 'Segoe UI', Inter, Roboto, sans-serif; font-size: 14px; color: #111827; }
+body { display: flex; }
+
+#panel {
+  width: 380px; min-width: 380px; height: 100vh; overflow-y: auto;
+  background: #ffffff; border-right: 1px solid #e5e7eb; padding: 18px 18px 40px;
+}
+#map { flex: 1; height: 100vh; }
+
+header h1 { font-size: 19px; letter-spacing: -0.02em; }
+header .sub { color: #6b7280; margin-top: 3px; font-size: 12.5px; }
+
+section { margin-top: 18px; }
+h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #9ca3af; margin-bottom: 8px; }
+
+.row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+button {
+  border: 1px solid #d1d5db; background: #fff; border-radius: 7px;
+  padding: 6px 11px; font-size: 13px; cursor: pointer; color: #111827;
+}
+button:hover { background: #f3f4f6; }
+button.active { background: #2563eb; border-color: #2563eb; color: #fff; }
+button.preset { padding: 3px 8px; font-size: 12px; border-radius: 5px; }
+.presets { color: #6b7280; font-size: 12px; }
+
+input[type=number] { width: 64px; padding: 5px 7px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13px; }
+select { padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 7px; font-size: 13px; background: #fff; }
+label { font-size: 13px; display: flex; align-items: center; gap: 5px; }
+label.check { color: #374151; font-size: 12.5px; }
+
+.hint { color: #6b7280; font-size: 12px; line-height: 1.45; margin: 4px 0; }
+.muted { color: #6b7280; }
+.err { color: #b91c1c; font-size: 13px; }
+
+.metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.metrics > div { background: #f9fafb; border: 1px solid #f3f4f6; border-radius: 8px; padding: 8px 10px; }
+.metrics span { display: block; font-size: 11px; color: #9ca3af; }
+.metrics b { font-size: 16px; letter-spacing: -0.01em; }
+.metrics small { display: block; color: #9ca3af; font-size: 11px; }
+.metrics.small b { font-size: 14px; }
+
+.tabs { display: flex; gap: 6px; margin: 12px 0 8px; }
+.tab { flex: 1; font-weight: 600; }
+
+.design-head h3 { font-size: 15px; margin-bottom: 3px; }
+.design-head p { font-size: 12.5px; line-height: 1.45; }
+.verdict { margin: 8px 0; font-weight: 600; font-size: 13px; }
+.verdict.pass { color: #047857; }
+.verdict.fail { color: #b91c1c; }
+
+.checklist { list-style: none; margin-top: 6px; }
+.checklist li { display: flex; gap: 9px; padding: 9px 0; border-top: 1px solid #f3f4f6; }
+.checklist .icon { font-weight: 700; width: 18px; text-align: center; }
+.checklist li.ok .icon { color: #059669; }
+.checklist li.warn .icon { color: #d97706; }
+.checklist li.bad .icon { color: #dc2626; }
+.checklist b { font-size: 13px; }
+.checklist p { font-size: 12px; color: #4b5563; margin: 2px 0; line-height: 1.4; }
+.checklist cite { font-size: 11px; color: #9ca3af; font-style: normal; }
+
+.rules { padding-left: 16px; }
+.rules li { font-size: 12.5px; margin: 6px 0; line-height: 1.45; color: #374151; }
+.rules cite { color: #9ca3af; font-size: 11px; font-style: normal; }
+details summary { cursor: pointer; font-size: 13px; font-weight: 600; color: #374151; }
+
+#toast {
+  position: fixed; bottom: 22px; left: 400px; max-width: 560px;
+  background: #111827; color: #f9fafb; padding: 10px 14px; border-radius: 9px;
+  font-size: 13px; line-height: 1.45; opacity: 0; transition: opacity .25s; pointer-events: none;
+  box-shadow: 0 6px 24px rgba(0,0,0,.25); z-index: 10;
+}
+#toast.show { opacity: 1; }
+
+#legend {
+  position: fixed; bottom: 22px; right: 60px; z-index: 5;
+  background: rgba(255,255,255,.92); border: 1px solid #e5e7eb; border-radius: 9px;
+  padding: 9px 12px; font-size: 12px; color: #374151; backdrop-filter: blur(4px);
+  box-shadow: 0 2px 10px rgba(0,0,0,.08);
+}
+#legend div { display: flex; align-items: center; gap: 7px; margin: 3px 0; }
+#legend i { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
+
+body[data-mode="draw"] #map { cursor: crosshair; }
+body[data-mode="frontage"] #map { cursor: pointer; }
